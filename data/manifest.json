@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "dataset": "HBNU-NLP/InstructOSM",
+  "source": {
+    "path": "instructions/all_instruction_samples.jsonl",
+    "rows": 12000,
+    "sha256": "251b3786183b67a48fad53b990adf3b9cac1f35916ed94c1d54d4ff67976785a"
+  },
+  "algorithm": {
+    "group_by": [
+      "graph_id",
+      "type"
+    ],
+    "sort_within_group": "instruction_id",
+    "random_generator": "python random.Random",
+    "seed": 42,
+    "validation_ratio": 0.2,
+    "validation_rows_per_group": 40,
+    "test_rows_per_group": 160,
+    "group_count": 60,
+    "final_sort": "instruction_id"
+  },
+  "validation": {
+    "path": "validation.jsonl",
+    "rows": 2400,
+    "sha256": "d250fc8468a544e292a127d939c2315c32d3aa7b55ab786523724cda597695aa"
+  },
+  "test": {
+    "path": "test.jsonl",
+    "rows": 9600,
+    "sha256": "d7b60b0e69e3cea5ad563bd77c7aad7c2c320b51b170367521a967d01604f38d"
+  },
+  "note": "`python split.py` regenerates the two JSONL files; aggregate tasks by the type field, not the instruction_id prefix."
+}

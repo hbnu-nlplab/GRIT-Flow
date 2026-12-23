@@ -1,0 +1,52 @@
+# Paper configuration.
+version: 1
+
+run:
+  output_dir: ../workspace/InstructOSM_run/workflows
+
+optimizer:
+  max_rounds: 20
+  inner_turns: 3
+  score_threshold: 0.5
+  top_k: 4
+  selection_alpha: 0.2
+  uniform_mix: 0.3
+  validation_repeats: 3
+  failure_log_samples: 3
+  generator_only: false
+  seed: 42
+
+llm:
+  optimizer:
+    # Historical optimizer/provider spelling recovered from the run config.
+    # Provider aliases are mutable; record any override in the run manifest.
+    model: anthropic/claude-sonnet-4.5
+    api_key_env: GRIT_FLOW_OPTIMIZER_API_KEY
+    base_url: https://openrouter.ai/api/v1
+    temperature: 0
+  executor:
+    model: gpt-4o-mini
+    api_key_env: GRIT_FLOW_EXECUTOR_API_KEY
+    base_url: https://api.openai.com/v1
+    temperature: 0
+
+dataset:
+  data_root: ../data/InstructOSM
+  splits_root: ../data
+  validation_sampling: full
+
+evaluation:
+  # Resource-safe release default; the historical artifact run used 500.
+  concurrency: 20
+  timeout_seconds: 120
+  retries: 2
+  max_llm_calls_per_sample: 8
+  max_prompt_chars: 100000
+  max_prediction_chars: 2000000
+
+workflow:
+  initial_dir: ../workspace/InstructOSM/workflows/round_1
+
+roles:
+  generator_attempts: 3
+  reviewer_attempts: 2
